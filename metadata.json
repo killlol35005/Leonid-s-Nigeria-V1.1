@@ -1,0 +1,6 @@
+{
+  "name": "GAMEZONE — משחק קלפי אספנות",
+  "description": "זירת קרבות קלפי אספנות תחרותית בזמן אמת בעברית. אסוף קלפי אש, מים ושלג, התמודד אונליין מול שחקנים וחברים, טפס בדירוג והחלף קלפים נדירים.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

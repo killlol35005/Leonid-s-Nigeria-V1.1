@@ -1,0 +1,2208 @@
+{
+  "schemaVersion": 3,
+  "exportedAt": "2026-12-31T15:58:28.844Z",
+  "contentHash": "0e9d54f251fe8ae0572847e5b853f1f033dd4cab5c8ad4ba211054641a3ade47",
+  "catalogCards": [
+    {
+      "id": "002",
+      "name": "נתן",
+      "rarity": "epic",
+      "coinValue": 200,
+      "description": "",
+      "imageUrl": "/images/cards/card_mya5wx6e_c33776f79c48.png",
+      "element": "water",
+      "power": 7,
+      "active": true,
+      "archivedAt": null
+    },
+    {
+      "id": "004",
+      "name": "אלמוג דה גיימר",
+      "rarity": "common",
+      "coinValue": 200,
+      "description": "",
+      "imageUrl": "/images/cards/cards_mya5wxrz_7a9712df41b2.png",
+      "element": "fire",
+      "power": 4,
+      "active": true,
+      "archivedAt": null
+    },
+    {
+      "id": "005",
+      "name": "יואב דה גיימר",
+      "rarity": "common",
+      "coinValue": 200,
+      "description": "",
+      "imageUrl": "/images/cards/cards_mya5wy72_a7e0346d239f.png",
+      "element": "water",
+      "power": 4,
+      "active": true,
+      "archivedAt": null
+    },
+    {
+      "id": "006",
+      "name": "זיגי",
+      "rarity": "common",
+      "coinValue": 200,
+      "description": "",
+      "imageUrl": "/images/cards/card_mya5wyl5_7dbbc9a85984.png",
+      "element": "fire",
+      "power": 5,
+      "active": true,
+      "archivedAt": null
+    },
+    {
+      "id": "007",
+      "name": "חברה של זיגי",
+      "rarity": "epic",
+      "coinValue": 200,
+      "description": "",
+      "imageUrl": "/images/cards/cards_mya5wyxm_bca642d5296d.png",
+      "element": "snow",
+      "power": 9,
+      "active": true,
+      "archivedAt": null
+    },
+    {
+      "id": "008",
+      "name": "אורן הליצן",
+      "rarity": "legendary",
+      "coinValue": 200,
+      "description": "",
+      "imageUrl": "/images/cards/008_mya5wz9u_50deeccabc0f.png",
+      "element": "fire",
+      "power": 10,
+      "active": true,
+      "archivedAt": null
+    },
+    {
+      "id": "010",
+      "name": "רועי גבאי החקלאי",
+      "rarity": "common",
+      "coinValue": 199,
+      "description": "",
+      "imageUrl": "/images/cards/cards_mya5yg4n_538ff64fffba.png",
+      "element": "water",
+      "power": 6,
+      "active": true,
+      "archivedAt": null
+    },
+    {
+      "id": "014",
+      "name": "פופ מאן",
+      "rarity": "epic",
+      "coinValue": 200,
+      "description": "",
+      "imageUrl": "/images/cards/cards_mya5yggy_27ad404f3f3c.png",
+      "element": "snow",
+      "power": 8,
+      "active": true,
+      "archivedAt": null
+    },
+    {
+      "id": "015",
+      "name": "פרופסור אמיר חצרוני",
+      "rarity": "epic",
+      "coinValue": 200,
+      "description": "",
+      "imageUrl": "/images/cards/cards_mya67mdi_b381ef70bf0d.png",
+      "element": "water",
+      "power": 8,
+      "active": true,
+      "archivedAt": null
+    },
+    {
+      "id": "016",
+      "name": "קובי סוויסה",
+      "rarity": "common",
+      "coinValue": 200,
+      "description": "",
+      "imageUrl": "/images/cards/cards_mya67mw4_def23161ea7b.png",
+      "element": "water",
+      "power": 3,
+      "active": true,
+      "archivedAt": null
+    },
+    {
+      "id": "017",
+      "name": "אדיר א-דנטה",
+      "rarity": "legendary",
+      "coinValue": 200,
+      "description": "",
+      "imageUrl": "/images/cards/-_mya67nev_940f488a571e.png",
+      "element": "fire",
+      "power": 10,
+      "active": true,
+      "archivedAt": null
+    },
+    {
+      "id": "018",
+      "name": "קפטן בן",
+      "rarity": "common",
+      "coinValue": 200,
+      "description": "",
+      "imageUrl": "/images/cards/cards_mya67nvo_2315786e2e93.png",
+      "element": "water",
+      "power": 3,
+      "active": true,
+      "archivedAt": null
+    },
+    {
+      "id": "019",
+      "name": "קפטן נהוראי",
+      "rarity": "epic",
+      "coinValue": 200,
+      "description": "",
+      "imageUrl": "/images/cards/cards_mya67o83_6e34835f16c5.png",
+      "element": "water",
+      "power": 8,
+      "active": true,
+      "archivedAt": null
+    },
+    {
+      "id": "021",
+      "name": "דניאל יונה (הסקילר הישראלי הראשון)",
+      "rarity": "common",
+      "coinValue": 200,
+      "description": "",
+      "imageUrl": "/images/cards/cards_mya6c17i_67ff24ee309b.png",
+      "element": "water",
+      "power": 2,
+      "active": true,
+      "archivedAt": null
+    },
+    {
+      "id": "022",
+      "name": "טל הרוש",
+      "rarity": "common",
+      "coinValue": 200,
+      "description": "",
+      "imageUrl": "/images/cards/022_mya6c1n9_e4c4a7a0ab96.png",
+      "element": "snow",
+      "power": 3,
+      "active": true,
+      "archivedAt": null
+    },
+    {
+      "id": "028",
+      "name": "השלגיה אופיר",
+      "rarity": "epic",
+      "coinValue": 200,
+      "description": "",
+      "imageUrl": "/images/cards/cards_mya6c20q_97735951cc7f.png",
+      "element": "fire",
+      "power": 8,
+      "active": true,
+      "archivedAt": null
+    },
+    {
+      "id": "029",
+      "name": "רוקסטאר אמיר חצרוני",
+      "rarity": "epic",
+      "coinValue": 200,
+      "description": "",
+      "imageUrl": "/images/cards/029_mya6c2do_a03509552844.png",
+      "element": "water",
+      "power": 8,
+      "active": true,
+      "archivedAt": null
+    },
+    {
+      "id": "031",
+      "name": "אמיר חצרוני והכיסא",
+      "rarity": "rare",
+      "coinValue": 200,
+      "description": "",
+      "imageUrl": "",
+      "element": "fire",
+      "power": 7,
+      "active": true,
+      "archivedAt": null
+    },
+    {
+      "id": "032",
+      "name": "המכונה של קובי סויסה Veesh",
+      "rarity": "legendary",
+      "coinValue": 200,
+      "description": "",
+      "imageUrl": "/images/cards/veesh_mya6c2pa_2f25ceb8d061.png",
+      "element": "fire",
+      "power": 10,
+      "active": true,
+      "archivedAt": null
+    },
+    {
+      "id": "033",
+      "name": "אל פרימווווו",
+      "rarity": "legendary",
+      "coinValue": 200,
+      "description": "",
+      "imageUrl": "/images/cards/cards_mya6gz4n_398cde35d0f1.png",
+      "element": "fire",
+      "power": 10,
+      "active": true,
+      "archivedAt": null
+    },
+    {
+      "id": "034",
+      "name": "אפי הנמר",
+      "rarity": "rare",
+      "coinValue": 200,
+      "description": "",
+      "imageUrl": "/images/cards/cards_mya6gzhc_c0d119d7ec0c.png",
+      "element": "fire",
+      "power": 10,
+      "active": true,
+      "archivedAt": null
+    },
+    {
+      "id": "035",
+      "name": "פרופסור טייגר",
+      "rarity": "rare",
+      "coinValue": 200,
+      "description": "",
+      "imageUrl": "",
+      "element": "fire",
+      "power": 10,
+      "active": true,
+      "archivedAt": null
+    },
+    {
+      "id": "036",
+      "name": "Lord Efi Efi Tiger",
+      "rarity": "legendary",
+      "coinValue": 200,
+      "description": "",
+      "imageUrl": "",
+      "element": "water",
+      "power": 10,
+      "active": true,
+      "archivedAt": null
+    }
+  ],
+  "catalogPacks": [
+    {
+      "id": "pack_basic",
+      "name": "חבילה בסיסית",
+      "description": "חבילת פתיחה מאוזנת של יסודות אש, מים ושלג. כוללת 5 קלפים אקראיים.",
+      "tier": "basic",
+      "price": 100,
+      "cardCount": 5,
+      "accentColor": "#3ef73b",
+      "oddsCommon": 62,
+      "oddsRare": 28,
+      "oddsEpic": 8,
+      "oddsLegendary": 2,
+      "imageUrl": "/images/packs/packs_my79omm5_2dbbb36d70f4.png",
+      "tornImageUrl": "/images/packs/torn_my79omm6_f94a9ccc5a0f.png",
+      "cardPool": [],
+      "isSpecialOffer": false,
+      "originalPrice": null,
+      "badgeText": "",
+      "active": true,
+      "archivedAt": null
+    },
+    {
+      "id": "pack_epic",
+      "name": "חבילה אפית",
+      "description": "מרוכזת בלוחמים אפיים ויכולות טקטיות מתקדמות לכל אחד משלושת היסודות.",
+      "tier": "epic",
+      "price": 600,
+      "cardCount": 5,
+      "accentColor": "#8B5CF6",
+      "oddsCommon": 15,
+      "oddsRare": 35,
+      "oddsEpic": 36,
+      "oddsLegendary": 14,
+      "imageUrl": "/images/packs/packs_my79omm7_00b4d7231f61.png",
+      "tornImageUrl": "/images/packs/torn_my79omm8_9e42196810d6.png",
+      "cardPool": [],
+      "isSpecialOffer": false,
+      "originalPrice": null,
+      "badgeText": "",
+      "active": true,
+      "archivedAt": null
+    },
+    {
+      "id": "pack_legendary",
+      "name": "חבילה אגדית",
+      "description": "המהדורה הגבוהה ביותר ב-GAMEZONE. סיכוי עצום לשליטי האש, המים והשלג.",
+      "tier": "legendary",
+      "price": 1000,
+      "cardCount": 5,
+      "accentColor": "#D4A853",
+      "oddsCommon": 0,
+      "oddsRare": 25,
+      "oddsEpic": 45,
+      "oddsLegendary": 30,
+      "imageUrl": "/images/packs/packs_my79omm9_f71539d06607.png",
+      "tornImageUrl": "",
+      "cardPool": [],
+      "isSpecialOffer": false,
+      "originalPrice": null,
+      "badgeText": "",
+      "active": true,
+      "archivedAt": null
+    },
+    {
+      "id": "pack_rare",
+      "name": "חבילה נדירה",
+      "description": "סיכוי מוגבר לקלפים נדירים עם יכולות מיוחדות. 5 קלפים אקראיים בכל חבילה.",
+      "tier": "rare",
+      "price": 300,
+      "cardCount": 5,
+      "accentColor": "#60A5FA",
+      "oddsCommon": 35,
+      "oddsRare": 42,
+      "oddsEpic": 18,
+      "oddsLegendary": 5,
+      "imageUrl": "",
+      "tornImageUrl": "",
+      "cardPool": [],
+      "isSpecialOffer": false,
+      "originalPrice": null,
+      "badgeText": "",
+      "active": true,
+      "archivedAt": null
+    }
+  ],
+  "catalogPets": [
+    {
+      "id": "pet_el_primo",
+      "name": "אל פרימוווווו",
+      "description": "מתאבק אגדי וזעיר שקופץ בהתלהבות לכל מקום אחרי הבעלים שלו.",
+      "imageUrl": "/assets/aistudio/image_302262bb.png",
+      "price": 350,
+      "rarity": "epic",
+      "moveStyle": "hop",
+      "allowDuplicates": false,
+      "active": true,
+      "baseStatPower": 50,
+      "baseStatCharm": 50,
+      "baseStatEnergy": 50,
+      "friendshipXpPerLevel": 100,
+      "friendshipMaxLevel": 10,
+      "createdAt": 1798727092120,
+      "updatedAt": 1798404136450
+    },
+    {
+      "id": "pet_master_dodo",
+      "name": "מאסטר דודו",
+      "description": "ציפור דודו חכמה עם משקפיים שמדלגת ומנפנפת בכנפיים בדרך לכל הרפתקה.",
+      "imageUrl": "/assets/aistudio/image_304622e5.png",
+      "price": 450,
+      "rarity": "legendary",
+      "moveStyle": "flutter",
+      "allowDuplicates": false,
+      "active": true,
+      "baseStatPower": 50,
+      "baseStatCharm": 50,
+      "baseStatEnergy": 50,
+      "friendshipXpPerLevel": 100,
+      "friendshipMaxLevel": 10,
+      "createdAt": 1798727092120,
+      "updatedAt": 1798404136450
+    },
+    {
+      "id": "pet_mighty_eggplant",
+      "name": "חציל אדיר",
+      "description": "חציל מלכותי ומשעשע עם משקפיים עגולים שמתנדנד בשמחה לצדך.",
+      "imageUrl": "/assets/aistudio/image_aadd05da.png",
+      "price": 250,
+      "rarity": "rare",
+      "moveStyle": "wobble",
+      "allowDuplicates": false,
+      "active": true,
+      "baseStatPower": 50,
+      "baseStatCharm": 50,
+      "baseStatEnergy": 50,
+      "friendshipXpPerLevel": 100,
+      "friendshipMaxLevel": 10,
+      "createdAt": 1798727092120,
+      "updatedAt": 1798404136450
+    }
+  ],
+  "petFriendshipConfig": {
+    "feedPoints": 25,
+    "playPoints": 20,
+    "interactPoints": 12,
+    "walkPoints": 8,
+    "timePoints": 5,
+    "playCooldownSec": 90,
+    "interactCooldownSec": 60,
+    "walkCooldownSec": 45,
+    "timeCooldownSec": 120,
+    "dailyCapPerPet": 180
+  },
+  "cosmeticOverrides": [
+    {
+      "id": "acc_shades",
+      "slot": "glasses",
+      "categoryId": "glasses",
+      "name": "משקפי שמש כחולים",
+      "description": "",
+      "priceCoins": 0,
+      "rarity": "rare",
+      "source": "starter",
+      "imageSrc": "",
+      "swatch": "#0F172A",
+      "secondary": "#38BDF8",
+      "layer": "front",
+      "overlayRectJson": "",
+      "eventId": "",
+      "freeStarter": true,
+      "isCustom": false,
+      "archived": false,
+      "updatedAt": 1798728937382
+    },
+    {
+      "id": "custom_accessory_myboup33_w6k0",
+      "slot": "accessory",
+      "categoryId": "accessory",
+      "name": "שרביט פיה",
+      "description": "",
+      "priceCoins": 150,
+      "rarity": "rare",
+      "source": "shop",
+      "imageSrc": "/images/clothing/hat_mybovw4w_15d4d0dc0e20.png",
+      "swatch": "#7C3AED",
+      "secondary": "#FFFFFF",
+      "layer": "front",
+      "overlayRectJson": "{\"x\":64,\"y\":50,\"w\":46,\"h\":46}",
+      "eventId": "",
+      "freeStarter": false,
+      "isCustom": true,
+      "archived": false,
+      "updatedAt": 1798729137003
+    },
+    {
+      "id": "custom_hat_mybou5g9_h4i9",
+      "slot": "hat",
+      "categoryId": "hat",
+      "name": "זר של פיה",
+      "description": "",
+      "priceCoins": 150,
+      "rarity": "rare",
+      "source": "shop",
+      "imageSrc": "/images/clothing/clothing_mybovwag_6c588d904b22.png",
+      "swatch": "#7C3AED",
+      "secondary": "#FFFFFF",
+      "layer": "front",
+      "overlayRectJson": "{\"x\":26,\"y\":2,\"w\":68,\"h\":48}",
+      "eventId": "",
+      "freeStarter": false,
+      "isCustom": true,
+      "archived": false,
+      "updatedAt": 1798729137003
+    },
+    {
+      "id": "custom_outfit_mybothxt_g0bm",
+      "slot": "outfit",
+      "categoryId": "outfit",
+      "name": "כנפי פיה",
+      "description": "",
+      "priceCoins": 150,
+      "rarity": "rare",
+      "source": "shop",
+      "imageSrc": "/images/clothing/hat_mybovwlr_496c32e37f92.png",
+      "swatch": "#7C3AED",
+      "secondary": "#FFFFFF",
+      "layer": "front",
+      "overlayRectJson": "{\"x\":20,\"y\":48,\"w\":80,\"h\":72}",
+      "eventId": "",
+      "freeStarter": false,
+      "isCustom": true,
+      "archived": false,
+      "updatedAt": 1798729137003
+    }
+  ],
+  "clothingTransforms": [
+    {
+      "itemId": "cs1_beanie_cat_purple",
+      "offsetX": 0,
+      "offsetY": -14.5,
+      "width": 55,
+      "height": 48,
+      "scale": 1,
+      "rotation": 0,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798732217017
+    },
+    {
+      "itemId": "cs1_crown_ice",
+      "offsetX": -1,
+      "offsetY": -9.5,
+      "width": 60,
+      "height": 36,
+      "scale": 1,
+      "rotation": 0,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798732468894
+    },
+    {
+      "itemId": "cs1_hat_witch_frost",
+      "offsetX": 0,
+      "offsetY": -18,
+      "width": 92,
+      "height": 54,
+      "scale": 1,
+      "rotation": 0,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798732674852
+    },
+    {
+      "itemId": "cs1_headband_stars",
+      "offsetX": -3,
+      "offsetY": -17,
+      "width": 72,
+      "height": 48,
+      "scale": 1,
+      "rotation": 0,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798731834238
+    },
+    {
+      "itemId": "cs2_beanie_frost_blue",
+      "offsetX": 0.5,
+      "offsetY": -19.5,
+      "width": 76,
+      "height": 51,
+      "scale": 0.96,
+      "rotation": 10,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798731565526
+    },
+    {
+      "itemId": "cs2_beanie_fur_blue",
+      "offsetX": 0,
+      "offsetY": -14.5,
+      "width": 63,
+      "height": 48,
+      "scale": 1,
+      "rotation": 2,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798731979269
+    },
+    {
+      "itemId": "cs2_beanie_monster_purple",
+      "offsetX": 3.5,
+      "offsetY": -17,
+      "width": 80,
+      "height": 48,
+      "scale": 1,
+      "rotation": 16,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798732217017
+    },
+    {
+      "itemId": "cs3_hat_cap_green_star",
+      "offsetX": -4.5,
+      "offsetY": -12.5,
+      "width": 77,
+      "height": 40,
+      "scale": 1,
+      "rotation": 6,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798731337388
+    },
+    {
+      "itemId": "cs3_hat_santa_red",
+      "offsetX": 8.5,
+      "offsetY": -14.5,
+      "width": 78,
+      "height": 46,
+      "scale": 1,
+      "rotation": 0,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798732036382
+    },
+    {
+      "itemId": "cs3_hat_straw_tan",
+      "offsetX": -2.5,
+      "offsetY": -16.5,
+      "width": 88,
+      "height": 42,
+      "scale": 1,
+      "rotation": 0,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798731474124
+    },
+    {
+      "itemId": "cs3_hat_tophat_black",
+      "offsetX": -0.5,
+      "offsetY": -14,
+      "width": 68,
+      "height": 44,
+      "scale": 0.98,
+      "rotation": 2,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798732674852
+    },
+    {
+      "itemId": "cs3_headband_cat_pink",
+      "offsetX": -0.5,
+      "offsetY": -7,
+      "width": 72,
+      "height": 48,
+      "scale": 1,
+      "rotation": 0,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798731791097
+    },
+    {
+      "itemId": "custom_accessory_myboup33_w6k0",
+      "offsetX": 24,
+      "offsetY": 6,
+      "width": 66,
+      "height": 48,
+      "scale": 1,
+      "rotation": -3,
+      "layer": "front",
+      "displayOrder": 70,
+      "updatedAt": 1798729204086
+    },
+    {
+      "itemId": "custom_hat_mybou5g9_h4i9",
+      "offsetX": -1,
+      "offsetY": -9,
+      "width": 67,
+      "height": 63,
+      "scale": 0.68,
+      "rotation": 0,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798729309745
+    },
+    {
+      "itemId": "custom_outfit_mybothxt_g0bm",
+      "offsetX": 0.5,
+      "offsetY": 0,
+      "width": 80,
+      "height": 72,
+      "scale": 2.24,
+      "rotation": 0,
+      "layer": "back",
+      "displayOrder": 40,
+      "updatedAt": 1798729591552
+    },
+    {
+      "itemId": "outfit_cape",
+      "offsetX": -0.5,
+      "offsetY": -6,
+      "width": 98,
+      "height": 127,
+      "scale": 1,
+      "rotation": 0,
+      "layer": "back",
+      "displayOrder": -10,
+      "updatedAt": 1798730832576
+    },
+    {
+      "itemId": "outfit_ranger",
+      "offsetX": -0.5,
+      "offsetY": 0,
+      "width": 120,
+      "height": 134,
+      "scale": 1,
+      "rotation": 0,
+      "layer": "back",
+      "displayOrder": -10,
+      "updatedAt": 1798730547577
+    }
+  ],
+  "clothingMonsterTransforms": [
+    {
+      "itemId": "cs1_beanie_cat_purple",
+      "speciesId": "species_elad",
+      "offsetX": -1.5,
+      "offsetY": -11,
+      "width": 55,
+      "height": 37,
+      "scale": 1,
+      "rotation": 0,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798732217017
+    },
+    {
+      "itemId": "cs1_beanie_cat_purple",
+      "speciesId": "species_horned",
+      "offsetX": 0.5,
+      "offsetY": -13,
+      "width": 48,
+      "height": 48,
+      "scale": 1,
+      "rotation": 0,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798732217017
+    },
+    {
+      "itemId": "cs1_beanie_cat_purple",
+      "speciesId": "species_popgonzaur",
+      "offsetX": -0.5,
+      "offsetY": -10,
+      "width": 55,
+      "height": 48,
+      "scale": 1,
+      "rotation": -3,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798732217017
+    },
+    {
+      "itemId": "cs1_crown_ice",
+      "speciesId": "species_elad",
+      "offsetX": 3.5,
+      "offsetY": -13.5,
+      "width": 60,
+      "height": 36,
+      "scale": 1,
+      "rotation": 17,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798732468894
+    },
+    {
+      "itemId": "cs1_crown_ice",
+      "speciesId": "species_popgonzaur",
+      "offsetX": -1.5,
+      "offsetY": -9,
+      "width": 65,
+      "height": 36,
+      "scale": 0.98,
+      "rotation": 0,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798732468894
+    },
+    {
+      "itemId": "cs1_crown_ice",
+      "speciesId": "species_roygbolus",
+      "offsetX": 3.5,
+      "offsetY": -9.5,
+      "width": 60,
+      "height": 36,
+      "scale": 0.98,
+      "rotation": 17,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798732468894
+    },
+    {
+      "itemId": "cs1_hat_witch_frost",
+      "speciesId": "species_popgonzaur",
+      "offsetX": -2.5,
+      "offsetY": -16.5,
+      "width": 92,
+      "height": 54,
+      "scale": 0.96,
+      "rotation": -6,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798732674852
+    },
+    {
+      "itemId": "cs1_hat_witch_frost",
+      "speciesId": "species_roygbolus",
+      "offsetX": 2.5,
+      "offsetY": -17,
+      "width": 92,
+      "height": 54,
+      "scale": 0.98,
+      "rotation": 0,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798732674852
+    },
+    {
+      "itemId": "cs1_headband_stars",
+      "speciesId": "species_elad",
+      "offsetX": -3.5,
+      "offsetY": -17,
+      "width": 72,
+      "height": 48,
+      "scale": 1,
+      "rotation": 0,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798731834238
+    },
+    {
+      "itemId": "cs2_beanie_frost_blue",
+      "speciesId": "species_elad",
+      "offsetX": -0.5,
+      "offsetY": -17,
+      "width": 76,
+      "height": 51,
+      "scale": 0.96,
+      "rotation": 10,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798731565526
+    },
+    {
+      "itemId": "cs2_beanie_frost_blue",
+      "speciesId": "species_roygbolus",
+      "offsetX": 0.5,
+      "offsetY": -16,
+      "width": 76,
+      "height": 51,
+      "scale": 0.96,
+      "rotation": 10,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798731565526
+    },
+    {
+      "itemId": "cs2_beanie_fur_blue",
+      "speciesId": "species_elad",
+      "offsetX": 0,
+      "offsetY": -14.5,
+      "width": 63,
+      "height": 48,
+      "scale": 0.98,
+      "rotation": 7,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798731979269
+    },
+    {
+      "itemId": "cs2_beanie_fur_blue",
+      "speciesId": "species_popgonzaur",
+      "offsetX": -2,
+      "offsetY": -14.5,
+      "width": 63,
+      "height": 48,
+      "scale": 1,
+      "rotation": -4,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798731979269
+    },
+    {
+      "itemId": "cs2_beanie_fur_blue",
+      "speciesId": "species_roygbolus",
+      "offsetX": 2,
+      "offsetY": -14.5,
+      "width": 63,
+      "height": 48,
+      "scale": 0.96,
+      "rotation": 6,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798731979269
+    },
+    {
+      "itemId": "cs2_beanie_monster_purple",
+      "speciesId": "species_elad",
+      "offsetX": 6.5,
+      "offsetY": -17,
+      "width": 80,
+      "height": 48,
+      "scale": 1,
+      "rotation": 32,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798732217017
+    },
+    {
+      "itemId": "cs2_beanie_monster_purple",
+      "speciesId": "species_popgonzaur",
+      "offsetX": 2.5,
+      "offsetY": -14,
+      "width": 80,
+      "height": 48,
+      "scale": 1,
+      "rotation": 16,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798732217017
+    },
+    {
+      "itemId": "cs2_beanie_monster_purple",
+      "speciesId": "species_roygbolus",
+      "offsetX": 5.5,
+      "offsetY": -13.5,
+      "width": 80,
+      "height": 48,
+      "scale": 1.04,
+      "rotation": 26,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798732217017
+    },
+    {
+      "itemId": "cs2_crown_gold_gem",
+      "speciesId": "species_elad",
+      "offsetX": 13.5,
+      "offsetY": -17.5,
+      "width": 60,
+      "height": 36,
+      "scale": 0.9,
+      "rotation": 30,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798732468894
+    },
+    {
+      "itemId": "cs2_crown_gold_gem",
+      "speciesId": "species_horned",
+      "offsetX": 9,
+      "offsetY": -18,
+      "width": 60,
+      "height": 36,
+      "scale": 0.74,
+      "rotation": 19,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798732468894
+    },
+    {
+      "itemId": "cs2_crown_gold_gem",
+      "speciesId": "species_popgonzaur",
+      "offsetX": -0.5,
+      "offsetY": -16,
+      "width": 60,
+      "height": 36,
+      "scale": 0.8,
+      "rotation": 0,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798732468894
+    },
+    {
+      "itemId": "cs2_crown_gold_gem",
+      "speciesId": "species_roygbolus",
+      "offsetX": 12,
+      "offsetY": -17.5,
+      "width": 60,
+      "height": 36,
+      "scale": 0.8,
+      "rotation": 26,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798732468894
+    },
+    {
+      "itemId": "cs3_hat_cap_green_star",
+      "speciesId": "species_elad",
+      "offsetX": -6,
+      "offsetY": -12.5,
+      "width": 77,
+      "height": 40,
+      "scale": 1,
+      "rotation": 6,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798731337388
+    },
+    {
+      "itemId": "cs3_hat_cap_green_star",
+      "speciesId": "species_horned",
+      "offsetX": -6,
+      "offsetY": -12.5,
+      "width": 77,
+      "height": 40,
+      "scale": 1,
+      "rotation": 6,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798731337388
+    },
+    {
+      "itemId": "cs3_hat_cap_green_star",
+      "speciesId": "species_popgonzaur",
+      "offsetX": -5,
+      "offsetY": -9,
+      "width": 77,
+      "height": 40,
+      "scale": 0.96,
+      "rotation": -1,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798731337388
+    },
+    {
+      "itemId": "cs3_hat_cap_green_star",
+      "speciesId": "species_roygbolus",
+      "offsetX": -4.5,
+      "offsetY": -9,
+      "width": 77,
+      "height": 40,
+      "scale": 1,
+      "rotation": 6,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798731337388
+    },
+    {
+      "itemId": "cs3_hat_santa_red",
+      "speciesId": "species_elad",
+      "offsetX": 6.5,
+      "offsetY": -14.5,
+      "width": 78,
+      "height": 46,
+      "scale": 1,
+      "rotation": 0,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798732036382
+    },
+    {
+      "itemId": "cs3_hat_santa_red",
+      "speciesId": "species_popgonzaur",
+      "offsetX": 7,
+      "offsetY": -14.5,
+      "width": 78,
+      "height": 46,
+      "scale": 1,
+      "rotation": 0,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798732036382
+    },
+    {
+      "itemId": "cs3_hat_straw_tan",
+      "speciesId": "species_elad",
+      "offsetX": -6,
+      "offsetY": -14.5,
+      "width": 88,
+      "height": 41,
+      "scale": 0.98,
+      "rotation": -19,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798731474124
+    },
+    {
+      "itemId": "cs3_hat_straw_tan",
+      "speciesId": "species_horned",
+      "offsetX": -4.5,
+      "offsetY": -12.5,
+      "width": 88,
+      "height": 40,
+      "scale": 0.96,
+      "rotation": -11,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798731474124
+    },
+    {
+      "itemId": "cs3_hat_straw_tan",
+      "speciesId": "species_popgonzaur",
+      "offsetX": -4.5,
+      "offsetY": -10.5,
+      "width": 88,
+      "height": 49,
+      "scale": 0.82,
+      "rotation": -17,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798731474124
+    },
+    {
+      "itemId": "cs3_hat_straw_tan",
+      "speciesId": "species_roygbolus",
+      "offsetX": -7,
+      "offsetY": -13,
+      "width": 94,
+      "height": 39,
+      "scale": 1.02,
+      "rotation": -15,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798731474124
+    },
+    {
+      "itemId": "cs3_hat_tophat_black",
+      "speciesId": "species_roygbolus",
+      "offsetX": 2,
+      "offsetY": -12.5,
+      "width": 68,
+      "height": 44,
+      "scale": 0.98,
+      "rotation": 5,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798732674852
+    },
+    {
+      "itemId": "cs3_headband_cat_pink",
+      "speciesId": "species_horned",
+      "offsetX": -0.5,
+      "offsetY": -1.5,
+      "width": 72,
+      "height": 48,
+      "scale": 0.94,
+      "rotation": -1,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798731791097
+    },
+    {
+      "itemId": "cs3_headband_cat_pink",
+      "speciesId": "species_roygbolus",
+      "offsetX": 0.5,
+      "offsetY": -7,
+      "width": 72,
+      "height": 48,
+      "scale": 1,
+      "rotation": 0,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798731791097
+    },
+    {
+      "itemId": "custom_hat_mybou5g9_h4i9",
+      "speciesId": "species_elad",
+      "offsetX": -2,
+      "offsetY": -9,
+      "width": 73,
+      "height": 63,
+      "scale": 0.68,
+      "rotation": 0,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798729633402
+    },
+    {
+      "itemId": "custom_hat_mybou5g9_h4i9",
+      "speciesId": "species_roygbolus",
+      "offsetX": 0.5,
+      "offsetY": -6.5,
+      "width": 67,
+      "height": 63,
+      "scale": 0.74,
+      "rotation": 3,
+      "layer": "front",
+      "displayOrder": 80,
+      "updatedAt": 1798729386306
+    },
+    {
+      "itemId": "custom_outfit_mybothxt_g0bm",
+      "speciesId": "species_horned",
+      "offsetX": -2,
+      "offsetY": 0,
+      "width": 80,
+      "height": 72,
+      "scale": 2.36,
+      "rotation": 0,
+      "layer": "back",
+      "displayOrder": 40,
+      "updatedAt": 1798729434054
+    },
+    {
+      "itemId": "outfit_cape",
+      "speciesId": "species_elad",
+      "offsetX": 1,
+      "offsetY": 0.5,
+      "width": 98,
+      "height": 119,
+      "scale": 1,
+      "rotation": 0,
+      "layer": "back",
+      "displayOrder": -10,
+      "updatedAt": 1798730832576
+    },
+    {
+      "itemId": "outfit_cape",
+      "speciesId": "species_horned",
+      "offsetX": -1,
+      "offsetY": -6,
+      "width": 98,
+      "height": 127,
+      "scale": 1,
+      "rotation": 0,
+      "layer": "back",
+      "displayOrder": -10,
+      "updatedAt": 1798730832576
+    },
+    {
+      "itemId": "outfit_cape",
+      "speciesId": "species_popgonzaur",
+      "offsetX": -0.5,
+      "offsetY": -3,
+      "width": 98,
+      "height": 120,
+      "scale": 1,
+      "rotation": 0,
+      "layer": "back",
+      "displayOrder": -10,
+      "updatedAt": 1798730832576
+    },
+    {
+      "itemId": "outfit_cape",
+      "speciesId": "species_roygbolus",
+      "offsetX": -2,
+      "offsetY": -0.5,
+      "width": 97,
+      "height": 124,
+      "scale": 0.98,
+      "rotation": 0,
+      "layer": "back",
+      "displayOrder": -10,
+      "updatedAt": 1798730832576
+    },
+    {
+      "itemId": "outfit_ranger",
+      "speciesId": "species_elad",
+      "offsetX": -0.5,
+      "offsetY": 16,
+      "width": 120,
+      "height": 82,
+      "scale": 1,
+      "rotation": 0,
+      "layer": "back",
+      "displayOrder": -10,
+      "updatedAt": 1798730634070
+    },
+    {
+      "itemId": "outfit_ranger",
+      "speciesId": "species_popgonzaur",
+      "offsetX": -0.5,
+      "offsetY": 8.5,
+      "width": 114,
+      "height": 100,
+      "scale": 1,
+      "rotation": 0,
+      "layer": "back",
+      "displayOrder": -10,
+      "updatedAt": 1798730634070
+    },
+    {
+      "itemId": "outfit_ranger",
+      "speciesId": "species_roygbolus",
+      "offsetX": 1,
+      "offsetY": 5,
+      "width": 112,
+      "height": 111,
+      "scale": 1,
+      "rotation": 0,
+      "layer": "back",
+      "displayOrder": -10,
+      "updatedAt": 1798730634070
+    },
+    {
+      "itemId": "outfit_royal_purple_cape",
+      "speciesId": "species_elad",
+      "offsetX": 0,
+      "offsetY": -9,
+      "width": 88,
+      "height": 134,
+      "scale": 1,
+      "rotation": 0,
+      "layer": "back",
+      "displayOrder": -10,
+      "updatedAt": 1798730902796
+    },
+    {
+      "itemId": "outfit_royal_purple_cape",
+      "speciesId": "species_horned",
+      "offsetX": -1.5,
+      "offsetY": -13,
+      "width": 96,
+      "height": 143,
+      "scale": 1,
+      "rotation": 0,
+      "layer": "back",
+      "displayOrder": -10,
+      "updatedAt": 1798730902796
+    },
+    {
+      "itemId": "outfit_royal_purple_cape",
+      "speciesId": "species_popgonzaur",
+      "offsetX": 0,
+      "offsetY": -11,
+      "width": 97,
+      "height": 134,
+      "scale": 1,
+      "rotation": 0,
+      "layer": "back",
+      "displayOrder": -10,
+      "updatedAt": 1798730902796
+    },
+    {
+      "itemId": "outfit_royal_purple_cape",
+      "speciesId": "species_roygbolus",
+      "offsetX": -1.5,
+      "offsetY": -10.5,
+      "width": 100,
+      "height": 142,
+      "scale": 1,
+      "rotation": 0,
+      "layer": "back",
+      "displayOrder": -10,
+      "updatedAt": 1798730902796
+    },
+    {
+      "itemId": "outfit_scarf",
+      "speciesId": "species_elad",
+      "offsetX": 0.5,
+      "offsetY": -2,
+      "width": 55,
+      "height": 128,
+      "scale": 1.1,
+      "rotation": -14,
+      "layer": "body",
+      "displayOrder": 30,
+      "updatedAt": 1798730444653
+    },
+    {
+      "itemId": "outfit_scarf",
+      "speciesId": "species_horned",
+      "offsetX": -0.5,
+      "offsetY": -6.5,
+      "width": 73,
+      "height": 134,
+      "scale": 1,
+      "rotation": 0,
+      "layer": "body",
+      "displayOrder": 30,
+      "updatedAt": 1798730444653
+    },
+    {
+      "itemId": "outfit_scarf",
+      "speciesId": "species_popgonzaur",
+      "offsetX": -0.5,
+      "offsetY": -4.5,
+      "width": 76,
+      "height": 155,
+      "scale": 0.82,
+      "rotation": 0,
+      "layer": "body",
+      "displayOrder": 30,
+      "updatedAt": 1798730444653
+    },
+    {
+      "itemId": "outfit_scarf",
+      "speciesId": "species_roygbolus",
+      "offsetX": -1,
+      "offsetY": -3.5,
+      "width": 61,
+      "height": 133,
+      "scale": 0.98,
+      "rotation": -9,
+      "layer": "body",
+      "displayOrder": 30,
+      "updatedAt": 1798730444653
+    }
+  ],
+  "clothingPermissions": [],
+  "itemCategories": [
+    {
+      "id": "species",
+      "label": "מפלצת (גזע)",
+      "icon": "paw",
+      "parentTab": "avatar",
+      "defaultSlot": "species",
+      "sortOrder": 0,
+      "isBuiltIn": true,
+      "createdAt": 1798727092141,
+      "updatedAt": 1798727092141
+    },
+    {
+      "id": "color",
+      "label": "צבע גוף",
+      "icon": "palette",
+      "parentTab": "avatar",
+      "defaultSlot": "color",
+      "sortOrder": 1,
+      "isBuiltIn": true,
+      "createdAt": 1798727092141,
+      "updatedAt": 1798727092141
+    },
+    {
+      "id": "eyeColor",
+      "label": "צבע עיניים",
+      "icon": "gem",
+      "parentTab": "avatar",
+      "defaultSlot": "eyeColor",
+      "sortOrder": 2,
+      "isBuiltIn": true,
+      "createdAt": 1798727092141,
+      "updatedAt": 1798727092141
+    },
+    {
+      "id": "eyes",
+      "label": "סוג עיניים",
+      "icon": "eye",
+      "parentTab": "avatar",
+      "defaultSlot": "eyes",
+      "sortOrder": 3,
+      "isBuiltIn": true,
+      "createdAt": 1798727092141,
+      "updatedAt": 1798727092141
+    },
+    {
+      "id": "expression",
+      "label": "הבעת פנים",
+      "icon": "smile",
+      "parentTab": "avatar",
+      "defaultSlot": "expression",
+      "sortOrder": 4,
+      "isBuiltIn": true,
+      "createdAt": 1798727092141,
+      "updatedAt": 1798727092141
+    },
+    {
+      "id": "outfit",
+      "label": "חליפה / גלימה",
+      "icon": "shield",
+      "parentTab": "bags",
+      "defaultSlot": "outfit",
+      "sortOrder": 0,
+      "isBuiltIn": true,
+      "createdAt": 1798727092141,
+      "updatedAt": 1798728840230
+    },
+    {
+      "id": "accessory",
+      "label": "אביזר",
+      "icon": "bag",
+      "parentTab": "bags",
+      "defaultSlot": "accessory",
+      "sortOrder": 1,
+      "isBuiltIn": true,
+      "createdAt": 1798727092141,
+      "updatedAt": 1798728840230
+    },
+    {
+      "id": "glasses",
+      "label": "משקפיים",
+      "icon": "glasses",
+      "parentTab": "glasses",
+      "defaultSlot": "glasses",
+      "sortOrder": 0,
+      "isBuiltIn": true,
+      "createdAt": 1798727092141,
+      "updatedAt": 1798727092141
+    },
+    {
+      "id": "hat",
+      "label": "כובע",
+      "icon": "crown",
+      "parentTab": "hats",
+      "defaultSlot": "hat",
+      "sortOrder": 0,
+      "isBuiltIn": true,
+      "createdAt": 1798727092141,
+      "updatedAt": 1798727092141
+    },
+    {
+      "id": "shirt",
+      "label": "חולצה",
+      "icon": "shirt",
+      "parentTab": "shirts",
+      "defaultSlot": "shirt",
+      "sortOrder": 0,
+      "isBuiltIn": true,
+      "createdAt": 1798727092141,
+      "updatedAt": 1798728843744
+    },
+    {
+      "id": "pants",
+      "label": "מכנסיים",
+      "icon": "tag",
+      "parentTab": "shirts",
+      "defaultSlot": "pants",
+      "sortOrder": 1,
+      "isBuiltIn": true,
+      "createdAt": 1798727092141,
+      "updatedAt": 1798728843744
+    },
+    {
+      "id": "shoes",
+      "label": "נעליים",
+      "icon": "footprints",
+      "parentTab": "shirts",
+      "defaultSlot": "shoes",
+      "sortOrder": 2,
+      "isBuiltIn": true,
+      "createdAt": 1798727092141,
+      "updatedAt": 1798728843744
+    },
+    {
+      "id": "costume",
+      "label": "תחפושת",
+      "icon": "theater",
+      "parentTab": "special",
+      "defaultSlot": "costume",
+      "sortOrder": 0,
+      "isBuiltIn": true,
+      "createdAt": 1798727092141,
+      "updatedAt": 1798727092141
+    }
+  ],
+  "uploadedImages": [
+    {
+      "filename": "-_mya67nev_940f488a571e.png",
+      "category": "cards",
+      "relativePath": "public/images/cards/-_mya67nev_940f488a571e.png",
+      "mimeType": "image/png",
+      "byteSize": 2021325,
+      "createdAt": 1798637305928
+    },
+    {
+      "filename": "008_mya5wz9u_50deeccabc0f.png",
+      "category": "cards",
+      "relativePath": "public/images/cards/008_mya5wz9u_50deeccabc0f.png",
+      "mimeType": "image/png",
+      "byteSize": 2096336,
+      "createdAt": 1798636808083
+    },
+    {
+      "filename": "022_mya6c1n9_e4c4a7a0ab96.png",
+      "category": "cards",
+      "relativePath": "public/images/cards/022_mya6c1n9_e4c4a7a0ab96.png",
+      "mimeType": "image/png",
+      "byteSize": 2990945,
+      "createdAt": 1798637511000
+    },
+    {
+      "filename": "029_mya6c2do_a03509552844.png",
+      "category": "cards",
+      "relativePath": "public/images/cards/029_mya6c2do_a03509552844.png",
+      "mimeType": "image/png",
+      "byteSize": 2057950,
+      "createdAt": 1798637511950
+    },
+    {
+      "filename": "card_my79omm3_d94aec88f857.png",
+      "category": "cards",
+      "relativePath": "public/images/cards/card_my79omm3_d94aec88f857.png",
+      "mimeType": "image/png",
+      "byteSize": 2960900,
+      "createdAt": 1798461738371
+    },
+    {
+      "filename": "card_mya5wx6e_c33776f79c48.png",
+      "category": "cards",
+      "relativePath": "public/images/cards/card_mya5wx6e_c33776f79c48.png",
+      "mimeType": "image/png",
+      "byteSize": 1905768,
+      "createdAt": 1798636805368
+    },
+    {
+      "filename": "card_mya5wyl5_7dbbc9a85984.png",
+      "category": "cards",
+      "relativePath": "public/images/cards/card_mya5wyl5_7dbbc9a85984.png",
+      "mimeType": "image/png",
+      "byteSize": 2057373,
+      "createdAt": 1798636807195
+    },
+    {
+      "filename": "cards_my79omm1_ed9a07bf17a7.png",
+      "category": "cards",
+      "relativePath": "public/images/cards/cards_my79omm1_ed9a07bf17a7.png",
+      "mimeType": "image/png",
+      "byteSize": 3373645,
+      "createdAt": 1798461738371
+    },
+    {
+      "filename": "cards_mya5wxrz_7a9712df41b2.png",
+      "category": "cards",
+      "relativePath": "public/images/cards/cards_mya5wxrz_7a9712df41b2.png",
+      "mimeType": "image/png",
+      "byteSize": 2859591,
+      "createdAt": 1798636806145
+    },
+    {
+      "filename": "cards_mya5wy72_a7e0346d239f.png",
+      "category": "cards",
+      "relativePath": "public/images/cards/cards_mya5wy72_a7e0346d239f.png",
+      "mimeType": "image/png",
+      "byteSize": 2181293,
+      "createdAt": 1798636806688
+    },
+    {
+      "filename": "cards_mya5wyxm_bca642d5296d.png",
+      "category": "cards",
+      "relativePath": "public/images/cards/cards_mya5wyxm_bca642d5296d.png",
+      "mimeType": "image/png",
+      "byteSize": 2214320,
+      "createdAt": 1798636807643
+    },
+    {
+      "filename": "cards_mya5yg4n_538ff64fffba.png",
+      "category": "cards",
+      "relativePath": "public/images/cards/cards_mya5yg4n_538ff64fffba.png",
+      "mimeType": "image/png",
+      "byteSize": 3204960,
+      "createdAt": 1798636876585
+    },
+    {
+      "filename": "cards_mya5yggy_27ad404f3f3c.png",
+      "category": "cards",
+      "relativePath": "public/images/cards/cards_mya5yggy_27ad404f3f3c.png",
+      "mimeType": "image/png",
+      "byteSize": 1974952,
+      "createdAt": 1798636877028
+    },
+    {
+      "filename": "cards_mya67mdi_b381ef70bf0d.png",
+      "category": "cards",
+      "relativePath": "public/images/cards/cards_mya67mdi_b381ef70bf0d.png",
+      "mimeType": "image/png",
+      "byteSize": 2117262,
+      "createdAt": 1798637304584
+    },
+    {
+      "filename": "cards_mya67mw4_def23161ea7b.png",
+      "category": "cards",
+      "relativePath": "public/images/cards/cards_mya67mw4_def23161ea7b.png",
+      "mimeType": "image/png",
+      "byteSize": 3151189,
+      "createdAt": 1798637305255
+    },
+    {
+      "filename": "cards_mya67nvo_2315786e2e93.png",
+      "category": "cards",
+      "relativePath": "public/images/cards/cards_mya67nvo_2315786e2e93.png",
+      "mimeType": "image/png",
+      "byteSize": 1888836,
+      "createdAt": 1798637306534
+    },
+    {
+      "filename": "cards_mya67o83_6e34835f16c5.png",
+      "category": "cards",
+      "relativePath": "public/images/cards/cards_mya67o83_6e34835f16c5.png",
+      "mimeType": "image/png",
+      "byteSize": 2117167,
+      "createdAt": 1798637306980
+    },
+    {
+      "filename": "cards_mya6c17i_67ff24ee309b.png",
+      "category": "cards",
+      "relativePath": "public/images/cards/cards_mya6c17i_67ff24ee309b.png",
+      "mimeType": "image/png",
+      "byteSize": 3284880,
+      "createdAt": 1798637510435
+    },
+    {
+      "filename": "cards_mya6c20q_97735951cc7f.png",
+      "category": "cards",
+      "relativePath": "public/images/cards/cards_mya6c20q_97735951cc7f.png",
+      "mimeType": "image/png",
+      "byteSize": 2295756,
+      "createdAt": 1798637511483
+    },
+    {
+      "filename": "cards_mya6gz4n_398cde35d0f1.png",
+      "category": "cards",
+      "relativePath": "public/images/cards/cards_mya6gz4n_398cde35d0f1.png",
+      "mimeType": "image/png",
+      "byteSize": 1927670,
+      "createdAt": 1798637741017
+    },
+    {
+      "filename": "cards_mya6gzhc_c0d119d7ec0c.png",
+      "category": "cards",
+      "relativePath": "public/images/cards/cards_mya6gzhc_c0d119d7ec0c.png",
+      "mimeType": "image/png",
+      "byteSize": 2261207,
+      "createdAt": 1798637741474
+    },
+    {
+      "filename": "veesh_mya6c2pa_2f25ceb8d061.png",
+      "category": "cards",
+      "relativePath": "public/images/cards/veesh_mya6c2pa_2f25ceb8d061.png",
+      "mimeType": "image/png",
+      "byteSize": 1911530,
+      "createdAt": 1798637512367
+    },
+    {
+      "filename": "clothing_mybovwag_6c588d904b22.png",
+      "category": "clothing",
+      "relativePath": "public/images/clothing/clothing_mybovwag_6c588d904b22.png",
+      "mimeType": "image/png",
+      "byteSize": 64271,
+      "createdAt": 1798729136440
+    },
+    {
+      "filename": "hat_mybovw4w_15d4d0dc0e20.png",
+      "category": "clothing",
+      "relativePath": "public/images/clothing/hat_mybovw4w_15d4d0dc0e20.png",
+      "mimeType": "image/png",
+      "byteSize": 42832,
+      "createdAt": 1798729136240
+    },
+    {
+      "filename": "hat_mybovwlr_496c32e37f92.png",
+      "category": "clothing",
+      "relativePath": "public/images/clothing/hat_mybovwlr_496c32e37f92.png",
+      "mimeType": "image/png",
+      "byteSize": 718118,
+      "createdAt": 1798729136848
+    },
+    {
+      "filename": "packs_my79omm5_2dbbb36d70f4.png",
+      "category": "packs",
+      "relativePath": "public/images/packs/packs_my79omm5_2dbbb36d70f4.png",
+      "mimeType": "image/png",
+      "byteSize": 2700379,
+      "createdAt": 1798461738371
+    },
+    {
+      "filename": "packs_my79omm7_00b4d7231f61.png",
+      "category": "packs",
+      "relativePath": "public/images/packs/packs_my79omm7_00b4d7231f61.png",
+      "mimeType": "image/png",
+      "byteSize": 2481947,
+      "createdAt": 1798461738371
+    },
+    {
+      "filename": "packs_my79omm9_f71539d06607.png",
+      "category": "packs",
+      "relativePath": "public/images/packs/packs_my79omm9_f71539d06607.png",
+      "mimeType": "image/png",
+      "byteSize": 2849479,
+      "createdAt": 1798461738371
+    },
+    {
+      "filename": "torn_my79omm6_f94a9ccc5a0f.png",
+      "category": "packs",
+      "relativePath": "public/images/packs/torn_my79omm6_f94a9ccc5a0f.png",
+      "mimeType": "image/png",
+      "byteSize": 2698948,
+      "createdAt": 1798461738371
+    },
+    {
+      "filename": "torn_my79omm8_9e42196810d6.png",
+      "category": "packs",
+      "relativePath": "public/images/packs/torn_my79omm8_9e42196810d6.png",
+      "mimeType": "image/png",
+      "byteSize": 2299439,
+      "createdAt": 1798461738371
+    }
+  ],
+  "permanentlyDeletedItems": [
+    {
+      "type": "item",
+      "id": "acc_blue_headphones",
+      "deletedAt": 1798730145118
+    },
+    {
+      "type": "item",
+      "id": "cs1_bandana_frost",
+      "deletedAt": 1798730145118
+    },
+    {
+      "type": "item",
+      "id": "cs1_earmuffs_fluff",
+      "deletedAt": 1798731655373
+    },
+    {
+      "type": "item",
+      "id": "cs1_headphones_frost",
+      "deletedAt": 1798461592397
+    },
+    {
+      "type": "item",
+      "id": "cs1_snowglobe",
+      "deletedAt": 1798730145118
+    },
+    {
+      "type": "item",
+      "id": "cs1_wand_frost",
+      "deletedAt": 1798730145118
+    },
+    {
+      "type": "item",
+      "id": "cs2_backpack_monster_purple",
+      "deletedAt": 1798730145118
+    },
+    {
+      "type": "item",
+      "id": "cs2_coat_puffer_frost",
+      "deletedAt": 1798461592397
+    },
+    {
+      "type": "item",
+      "id": "cs2_headphones_snow_blue",
+      "deletedAt": 1798730145118
+    },
+    {
+      "type": "item",
+      "id": "cs2_hoodie_frost_blue",
+      "deletedAt": 1798461592397
+    },
+    {
+      "type": "item",
+      "id": "cs2_scarf_monster_purple",
+      "deletedAt": 1798461592397
+    },
+    {
+      "type": "item",
+      "id": "cs2_scarf_stripe_blue",
+      "deletedAt": 1798461592397
+    },
+    {
+      "type": "item",
+      "id": "cs2_sweater_snow_cream",
+      "deletedAt": 1798461592397
+    },
+    {
+      "type": "item",
+      "id": "cs3_coat_puffer_green",
+      "deletedAt": 1798461592397
+    },
+    {
+      "type": "item",
+      "id": "cs3_coat_trench_tan",
+      "deletedAt": 1798461592397
+    },
+    {
+      "type": "item",
+      "id": "cs3_headphones_lime",
+      "deletedAt": 1798461592397
+    },
+    {
+      "type": "item",
+      "id": "cs3_hoodie_black",
+      "deletedAt": 1798461592397
+    },
+    {
+      "type": "item",
+      "id": "cs3_hoodie_cream_crown",
+      "deletedAt": 1798461592397
+    },
+    {
+      "type": "item",
+      "id": "cs3_hoodie_red_maple",
+      "deletedAt": 1798461592397
+    },
+    {
+      "type": "item",
+      "id": "cs3_jacket_leather_black",
+      "deletedAt": 1798461592397
+    },
+    {
+      "type": "item",
+      "id": "cs3_pants_cargo_black",
+      "deletedAt": 1798461592397
+    },
+    {
+      "type": "item",
+      "id": "cs3_pants_heart_pink",
+      "deletedAt": 1798461592397
+    },
+    {
+      "type": "item",
+      "id": "cs3_pants_jeans_blue",
+      "deletedAt": 1798461592397
+    },
+    {
+      "type": "item",
+      "id": "cs3_pants_track_black",
+      "deletedAt": 1798461592397
+    },
+    {
+      "type": "item",
+      "id": "cs3_scarf_snow_red",
+      "deletedAt": 1798461592397
+    },
+    {
+      "type": "item",
+      "id": "cs3_scarf_stripe_bw",
+      "deletedAt": 1798461592397
+    },
+    {
+      "type": "item",
+      "id": "cs3_scarf_stripe_green",
+      "deletedAt": 1798461592397
+    },
+    {
+      "type": "item",
+      "id": "cs3_shirt_aloha_gold",
+      "deletedAt": 1798461592397
+    },
+    {
+      "type": "item",
+      "id": "cs3_shoes_boots_gold",
+      "deletedAt": 1798730145118
+    },
+    {
+      "type": "item",
+      "id": "cs3_shoes_slippers_panda",
+      "deletedAt": 1798730145118
+    },
+    {
+      "type": "item",
+      "id": "cs3_shorts_khaki",
+      "deletedAt": 1798461592397
+    },
+    {
+      "type": "item",
+      "id": "cs3_shorts_sport_green",
+      "deletedAt": 1798461592397
+    },
+    {
+      "type": "item",
+      "id": "cs3_skirt_pleat_black",
+      "deletedAt": 1798730145118
+    },
+    {
+      "type": "item",
+      "id": "cs3_sweater_pink_heart",
+      "deletedAt": 1798461592397
+    },
+    {
+      "type": "item",
+      "id": "cs3_tee_raglan_star",
+      "deletedAt": 1798461592397
+    },
+    {
+      "type": "item",
+      "id": "eyecolor_amber",
+      "deletedAt": 1798731189371
+    },
+    {
+      "type": "item",
+      "id": "eyecolor_crimson",
+      "deletedAt": 1798731189371
+    },
+    {
+      "type": "item",
+      "id": "eyecolor_emerald",
+      "deletedAt": 1798731189371
+    },
+    {
+      "type": "item",
+      "id": "eyecolor_ink",
+      "deletedAt": 1798731189371
+    },
+    {
+      "type": "item",
+      "id": "eyecolor_sky",
+      "deletedAt": 1798731189371
+    },
+    {
+      "type": "item",
+      "id": "eyecolor_violet",
+      "deletedAt": 1798731189371
+    },
+    {
+      "type": "item",
+      "id": "glasses_snow_goggles",
+      "deletedAt": 1798730145118
+    },
+    {
+      "type": "item",
+      "id": "hat_beanie",
+      "deletedAt": 1798730145118
+    },
+    {
+      "type": "item",
+      "id": "hat_captain",
+      "deletedAt": 1798732072569
+    },
+    {
+      "type": "item",
+      "id": "hat_crown",
+      "deletedAt": 1798730145118
+    },
+    {
+      "type": "item",
+      "id": "hat_crystal_tiara",
+      "deletedAt": 1798730145118
+    },
+    {
+      "type": "item",
+      "id": "hat_lost_king_crown",
+      "deletedAt": 1798732542668
+    },
+    {
+      "type": "item",
+      "id": "hat_mushroom",
+      "deletedAt": 1798730145118
+    },
+    {
+      "type": "item",
+      "id": "hat_winter_snowflake",
+      "deletedAt": 1798731655373
+    },
+    {
+      "type": "item",
+      "id": "hat_wizard",
+      "deletedAt": 1798732542668
+    },
+    {
+      "type": "item",
+      "id": "outfit_gi_fire",
+      "deletedAt": 1798730145118
+    },
+    {
+      "type": "item",
+      "id": "outfit_gi_snow",
+      "deletedAt": 1798730145118
+    },
+    {
+      "type": "item",
+      "id": "outfit_gi_water",
+      "deletedAt": 1798730145118
+    },
+    {
+      "type": "item",
+      "id": "outfit_lava_armor",
+      "deletedAt": 1798730145118
+    },
+    {
+      "type": "item",
+      "id": "outfit_parka",
+      "deletedAt": 1798730547577
+    },
+    {
+      "type": "item",
+      "id": "pants_cargo_blue",
+      "deletedAt": 1798461592397
+    },
+    {
+      "type": "item",
+      "id": "pants_dojo_trousers",
+      "deletedAt": 1798461592397
+    },
+    {
+      "type": "item",
+      "id": "pants_royal_pants",
+      "deletedAt": 1798730145118
+    },
+    {
+      "type": "item",
+      "id": "pants_snow_overalls",
+      "deletedAt": 1798461592397
+    },
+    {
+      "type": "item",
+      "id": "pants_star_joggers",
+      "deletedAt": 1798461592397
+    },
+    {
+      "type": "item",
+      "id": "shirt_ice_tunic",
+      "deletedAt": 1798461592397
+    },
+    {
+      "type": "item",
+      "id": "shirt_monster_tee",
+      "deletedAt": 1798461592397
+    },
+    {
+      "type": "item",
+      "id": "shirt_party_jacket",
+      "deletedAt": 1798730145118
+    },
+    {
+      "type": "item",
+      "id": "shirt_pumpkin_hoodie",
+      "deletedAt": 1798461592397
+    },
+    {
+      "type": "item",
+      "id": "shirt_snow_hoodie",
+      "deletedAt": 1798461592397
+    },
+    {
+      "type": "item",
+      "id": "shirt_striped_sweater",
+      "deletedAt": 1798461592397
+    },
+    {
+      "type": "item",
+      "id": "shirt_summer_hawaiian",
+      "deletedAt": 1798461592397
+    }
+  ],
+  "catalogLayouts": {
+    "clothing": {
+      "categoryOrder": [
+        "shirts",
+        "hats",
+        "glasses",
+        "bags",
+        "special",
+        "rotating",
+        "events",
+        "secrets"
+      ],
+      "itemCategoryMap": {},
+      "itemOrderByCategory": {},
+      "pageAssignments": {},
+      "pageCountByCategory": {},
+      "itemsPerPage": 6
+    },
+    "furniture": {
+      "categoryOrder": [
+        "all",
+        "beds",
+        "seating",
+        "tables",
+        "storage",
+        "kitchen",
+        "bath",
+        "lighting",
+        "rugs",
+        "plants",
+        "wall",
+        "pets",
+        "decor"
+      ],
+      "itemCategoryMap": {},
+      "itemOrderByCategory": {},
+      "pageAssignments": {},
+      "pageCountByCategory": {},
+      "itemsPerPage": 12
+    },
+    "pets": {
+      "categoryOrder": [
+        "all"
+      ],
+      "itemCategoryMap": {},
+      "itemOrderByCategory": {},
+      "pageAssignments": {},
+      "pageCountByCategory": {},
+      "itemsPerPage": 24
+    },
+    "cards": {
+      "categoryOrder": [
+        "all",
+        "legendary",
+        "epic",
+        "rare",
+        "common"
+      ],
+      "itemCategoryMap": {},
+      "itemOrderByCategory": {},
+      "pageAssignments": {},
+      "pageCountByCategory": {},
+      "itemsPerPage": 20
+    },
+    "packs": {
+      "categoryOrder": [
+        "all",
+        "basic",
+        "rare",
+        "epic",
+        "legendary",
+        "custom"
+      ],
+      "itemCategoryMap": {},
+      "itemOrderByCategory": {},
+      "pageAssignments": {},
+      "pageCountByCategory": {},
+      "itemsPerPage": 12
+    }
+  }
+}

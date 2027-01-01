@@ -1,0 +1,245 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Marker document granting admin privileges to a UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "createdAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Private user account, PII email, coin balance, and progression counters.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "username": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "usernameLower": { "type": "string", "minLength": 3, "maxLength": 24, "pattern": "^[a-z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "coins": { "type": "number" },
+        "totalEarned": { "type": "number" },
+        "totalSpent": { "type": "number" },
+        "packsOpened": { "type": "number" },
+        "winsCount": { "type": "number" },
+        "dailyStreak": { "type": "number" },
+        "lastDailyClaimAt": { "type": "string", "format": "date-time" },
+        "lastMiniGameRewardAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "username", "usernameLower", "role", "coins", "totalEarned", "totalSpent", "packsOpened", "winsCount", "dailyStreak", "createdAt", "updatedAt"]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Non-PII player profile visible to friends for avatars, skins, and stats.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "usernameLower": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "avatarKey": { "type": "string", "maxLength": 64 },
+        "backgroundKey": { "type": "string", "maxLength": 64 },
+        "skinKey": { "type": "string", "maxLength": 64 },
+        "decorationKey": { "type": "string", "maxLength": 64 },
+        "effectKey": { "type": "string", "maxLength": 64 },
+        "totalCards": { "type": "number" },
+        "uniqueCards": { "type": "number" },
+        "packsOpened": { "type": "number" },
+        "winsCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "usernameLower", "avatarKey", "backgroundKey", "skinKey", "decorationKey", "effectKey", "totalCards", "uniqueCards", "packsOpened", "winsCount", "createdAt", "updatedAt"]
+    },
+    "UsernameReservation": {
+      "title": "UsernameReservation",
+      "description": "Maps a unique lowercase username to a player UID for friend discovery.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "createdAt"]
+    },
+    "UserCard": {
+      "title": "UserCard",
+      "description": "Owned card entry inside a player's private collection.",
+      "type": "object",
+      "properties": {
+        "cardId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "count": { "type": "number" },
+        "firstAcquiredAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["cardId", "ownerId", "count", "firstAcquiredAt", "updatedAt"]
+    },
+    "UserInventoryItem": {
+      "title": "UserInventoryItem",
+      "description": "Purchased virtual product owned by a player.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "enum": ["skin", "avatar", "background", "decoration", "effect"] },
+        "purchasedWith": { "type": "string", "enum": ["coins", "card"] },
+        "acquiredAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "ownerId", "category", "purchasedWith", "acquiredAt"]
+    },
+    "TransactionRecord": {
+      "title": "TransactionRecord",
+      "description": "Immutable idempotent ledger record for every coin or card economy event.",
+      "type": "object",
+      "properties": {
+        "txId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["starter", "daily", "minigame", "pack", "product", "gift_sent", "gift_received", "trade_sent", "trade_completed"] },
+        "amount": { "type": "number" },
+        "balanceAfter": { "type": "number" },
+        "description": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "refId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["txId", "ownerId", "type", "amount", "balanceAfter", "description", "createdAt"]
+    },
+    "CatalogCard": {
+      "title": "CatalogCard",
+      "description": "Admin-managed trading card definition.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "rarity": { "type": "string", "enum": ["common", "rare", "epic", "legendary"] },
+        "coinValue": { "type": "number" },
+        "description": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "artVariant": { "type": "string", "maxLength": 40 },
+        "element": { "type": "string", "maxLength": 32 },
+        "power": { "type": "number" },
+        "defense": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "rarity", "coinValue", "description", "artVariant", "element", "power", "defense", "active", "createdAt", "updatedAt"]
+    },
+    "CatalogPack": {
+      "title": "CatalogPack",
+      "description": "Admin-managed card pack definition.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "tier": { "type": "string", "enum": ["basic", "rare", "epic", "legendary", "custom"] },
+        "price": { "type": "number" },
+        "cardCount": { "type": "number" },
+        "accentColor": { "type": "string", "maxLength": 24 },
+        "oddsCommon": { "type": "number" },
+        "oddsRare": { "type": "number" },
+        "oddsEpic": { "type": "number" },
+        "oddsLegendary": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "description", "tier", "price", "cardCount", "accentColor", "oddsCommon", "oddsRare", "oddsEpic", "oddsLegendary", "active", "createdAt", "updatedAt"]
+    },
+    "Friendship": {
+      "title": "Friendship",
+      "description": "Bidirectional friend connection between two players.",
+      "type": "object",
+      "properties": {
+        "userIds": { "type": "array" },
+        "requesterUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recipientUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requesterUsername": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "recipientUsername": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "status": { "type": "string", "enum": ["pending", "accepted", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userIds", "requesterUid", "recipientUid", "requesterUsername", "recipientUsername", "status", "createdAt", "updatedAt"]
+    },
+    "CardGift": {
+      "title": "CardGift",
+      "description": "Escrowed card gift sent from one friend to another.",
+      "type": "object",
+      "properties": {
+        "participantIds": { "type": "array" },
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderUsername": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "recipientUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recipientUsername": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "cardId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "cardName": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "rarity": { "type": "string", "enum": ["common", "rare", "epic", "legendary"] },
+        "status": { "type": "string", "enum": ["pending", "accepted", "rejected", "reclaimed"] },
+        "message": { "type": "string", "maxLength": 180 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["participantIds", "senderUid", "senderUsername", "recipientUid", "recipientUsername", "cardId", "cardName", "rarity", "status", "createdAt", "updatedAt"]
+    },
+    "CardTrade": {
+      "title": "CardTrade",
+      "description": "Escrowed card-for-card trade request between two players.",
+      "type": "object",
+      "properties": {
+        "participantIds": { "type": "array" },
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderUsername": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "recipientUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recipientUsername": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "offerCardId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "offerCardName": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "offerRarity": { "type": "string", "enum": ["common", "rare", "epic", "legendary"] },
+        "requestCardId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requestCardName": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "requestRarity": { "type": "string", "enum": ["common", "rare", "epic", "legendary"] },
+        "status": { "type": "string", "enum": ["pending", "accepted", "rejected", "reclaimed", "completed"] },
+        "message": { "type": "string", "maxLength": 180 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["participantIds", "senderUid", "senderUsername", "recipientUid", "recipientUsername", "offerCardId", "offerCardName", "offerRarity", "requestCardId", "requestCardName", "requestRarity", "status", "createdAt", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User-scoped notification for friends, gifts, and trades.",
+      "type": "object",
+      "properties": {
+        "recipientUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["friend_request", "friend_accepted", "gift", "trade", "trade_accepted", "system"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "read": { "type": "boolean" },
+        "refId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientUid", "senderUid", "type", "title", "body", "read", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{userId}": { "schema": { "$ref": "#/entities/AdminRecord" }, "description": "Admin role documents" },
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserPrivate" }, "description": "Private player wallet and PII" },
+    "/users/{userId}/cards/{cardId}": { "schema": { "$ref": "#/entities/UserCard" }, "description": "Private owned cards" },
+    "/users/{userId}/inventory/{productId}": { "schema": { "$ref": "#/entities/UserInventoryItem" }, "description": "Purchased virtual items" },
+    "/users/{userId}/transactions/{txId}": { "schema": { "$ref": "#/entities/TransactionRecord" }, "description": "Immutable idempotent economy ledger" },
+    "/public_profiles/{userId}": { "schema": { "$ref": "#/entities/PublicProfile" }, "description": "Non-PII player profile" },
+    "/usernames/{usernameLower}": { "schema": { "$ref": "#/entities/UsernameReservation" }, "description": "Unique username lookup" },
+    "/catalog_cards/{cardId}": { "schema": { "$ref": "#/entities/CatalogCard" }, "description": "Admin card catalog" },
+    "/catalog_packs/{packId}": { "schema": { "$ref": "#/entities/CatalogPack" }, "description": "Admin pack catalog" },
+    "/friendships/{friendshipId}": { "schema": { "$ref": "#/entities/Friendship" }, "description": "Friend connections" },
+    "/gifts/{giftId}": { "schema": { "$ref": "#/entities/CardGift" }, "description": "Escrowed card gifts" },
+    "/trades/{tradeId}": { "schema": { "$ref": "#/entities/CardTrade" }, "description": "Escrowed card trades" },
+    "/notifications/{notifId}": { "schema": { "$ref": "#/entities/Notification" }, "description": "Social notifications" }
+  }
+}

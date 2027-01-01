@@ -1,0 +1,585 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---------- Global Primitives ----------
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidUsernameKey(key) {
+      return key is string && key.size() >= 3 && key.size() <= 24 && key.matches('^[a-z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'killlol35005@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidRarity(r) {
+      return r in ['common', 'rare', 'epic', 'legendary'];
+    }
+
+    function isValidCategory(c) {
+      return c in ['skin', 'avatar', 'background', 'decoration', 'effect'];
+    }
+
+    // ---------- Validation Blueprints ----------
+    function isValidAdminRecord(data, userId) {
+      return data.keys().hasAll(['uid', 'createdAt']) &&
+        data.keys().hasOnly(['uid', 'createdAt']) &&
+        isValidId(data.uid) &&
+        data.uid == userId &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidUserPrivate(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'email', 'username', 'usernameLower', 'role',
+          'coins', 'totalEarned', 'totalSpent', 'packsOpened',
+          'winsCount', 'dailyStreak', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid', 'email', 'username', 'usernameLower', 'role',
+          'coins', 'totalEarned', 'totalSpent', 'packsOpened',
+          'winsCount', 'dailyStreak', 'lastDailyClaimAt',
+          'lastMiniGameRewardAt', 'createdAt', 'updatedAt'
+        ]) &&
+        data.uid is string && data.uid == userId && isValidId(data.uid) &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 200 &&
+        data.username is string && data.username.size() >= 3 && data.username.size() <= 24 &&
+        data.usernameLower is string && isValidUsernameKey(data.usernameLower) &&
+        data.role in ['user', 'admin'] &&
+        data.coins is number && data.coins >= 0 && data.coins <= 100000000 &&
+        data.totalEarned is number && data.totalEarned >= 0 &&
+        data.totalSpent is number && data.totalSpent >= 0 &&
+        data.packsOpened is number && data.packsOpened >= 0 &&
+        data.winsCount is number && data.winsCount >= 0 &&
+        data.dailyStreak is number && data.dailyStreak >= 0 && data.dailyStreak <= 3650 &&
+        (!('lastDailyClaimAt' in data) || data.lastDailyClaimAt == null || data.lastDailyClaimAt is timestamp) &&
+        (!('lastMiniGameRewardAt' in data) || data.lastMiniGameRewardAt == null || data.lastMiniGameRewardAt is timestamp) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidPublicProfile(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'username', 'usernameLower', 'avatarKey', 'backgroundKey',
+          'skinKey', 'decorationKey', 'effectKey', 'totalCards', 'uniqueCards',
+          'packsOpened', 'winsCount', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid', 'username', 'usernameLower', 'avatarKey', 'backgroundKey',
+          'skinKey', 'decorationKey', 'effectKey', 'totalCards', 'uniqueCards',
+          'packsOpened', 'winsCount', 'createdAt', 'updatedAt'
+        ]) &&
+        data.uid is string && data.uid == userId && isValidId(data.uid) &&
+        data.username is string && data.username.size() >= 3 && data.username.size() <= 24 &&
+        data.usernameLower is string && isValidUsernameKey(data.usernameLower) &&
+        data.avatarKey is string && data.avatarKey.size() <= 64 &&
+        data.backgroundKey is string && data.backgroundKey.size() <= 64 &&
+        data.skinKey is string && data.skinKey.size() <= 64 &&
+        data.decorationKey is string && data.decorationKey.size() <= 64 &&
+        data.effectKey is string && data.effectKey.size() <= 64 &&
+        data.totalCards is number && data.totalCards >= 0 &&
+        data.uniqueCards is number && data.uniqueCards >= 0 &&
+        data.packsOpened is number && data.packsOpened >= 0 &&
+        data.winsCount is number && data.winsCount >= 0 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidUsernameReservation(data, usernameLower) {
+      return data.keys().hasAll(['uid', 'username', 'createdAt']) &&
+        data.keys().hasOnly(['uid', 'username', 'createdAt']) &&
+        data.uid is string && isValidId(data.uid) && data.uid == request.auth.uid &&
+        data.username is string && data.username.size() >= 3 && data.username.size() <= 24 &&
+        data.username.lower() == usernameLower &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidUserCard(data, userId, cardId) {
+      return data.keys().hasAll(['cardId', 'ownerId', 'count', 'firstAcquiredAt', 'updatedAt']) &&
+        data.keys().hasOnly(['cardId', 'ownerId', 'count', 'firstAcquiredAt', 'updatedAt']) &&
+        data.cardId is string && isValidId(data.cardId) && data.cardId == cardId &&
+        data.ownerId is string && isValidId(data.ownerId) && data.ownerId == userId &&
+        data.count is number && data.count >= 0 && data.count <= 9999 &&
+        data.firstAcquiredAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidInventoryItem(data, userId, productId) {
+      return data.keys().hasAll(['productId', 'ownerId', 'category', 'purchasedWith', 'acquiredAt']) &&
+        data.keys().hasOnly(['productId', 'ownerId', 'category', 'purchasedWith', 'acquiredAt']) &&
+        data.productId is string && isValidId(data.productId) && data.productId == productId &&
+        data.ownerId is string && isValidId(data.ownerId) && data.ownerId == userId &&
+        isValidCategory(data.category) &&
+        data.purchasedWith in ['coins', 'card'] &&
+        data.acquiredAt is timestamp;
+    }
+
+    function isValidTransaction(data, userId, txId) {
+      return data.keys().hasAll(['txId', 'ownerId', 'type', 'amount', 'balanceAfter', 'description', 'createdAt']) &&
+        data.keys().hasOnly(['txId', 'ownerId', 'type', 'amount', 'balanceAfter', 'description', 'refId', 'createdAt']) &&
+        data.txId is string && isValidId(data.txId) && data.txId == txId &&
+        data.ownerId is string && isValidId(data.ownerId) && data.ownerId == userId &&
+        data.type in ['starter', 'daily', 'minigame', 'pack', 'product', 'gift_sent', 'gift_received', 'trade_sent', 'trade_completed'] &&
+        data.amount is number && data.amount >= -1000000 && data.amount <= 1000000 &&
+        data.balanceAfter is number && data.balanceAfter >= 0 &&
+        data.description is string && data.description.size() >= 1 && data.description.size() <= 200 &&
+        (!('refId' in data) || (data.refId is string && data.refId.size() <= 128)) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidCatalogCard(data, cardId) {
+      return data.keys().hasAll([
+          'id', 'name', 'rarity', 'coinValue', 'description',
+          'element', 'power', 'active', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'name', 'rarity', 'coinValue', 'description', 'imageUrl',
+          'element', 'power', 'active', 'createdAt', 'updatedAt'
+        ]) &&
+        data.id is string && isValidId(data.id) && data.id == cardId &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 64 &&
+        isValidRarity(data.rarity) &&
+        data.coinValue is number && data.coinValue >= 1 && data.coinValue <= 100000 &&
+        data.description is string && data.description.size() <= 300 &&
+        (!('imageUrl' in data) || (data.imageUrl is string && data.imageUrl.size() <= 500)) &&
+        data.element in ['fire', 'water', 'snow'] &&
+        data.power is int && data.power >= 2 && data.power <= 12 &&
+        data.active is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCatalogPack(data, packId) {
+      return data.keys().hasAll([
+          'id', 'name', 'description', 'tier', 'price', 'cardCount',
+          'accentColor', 'oddsCommon', 'oddsRare', 'oddsEpic', 'oddsLegendary',
+          'active', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'name', 'description', 'tier', 'price', 'cardCount',
+          'accentColor', 'oddsCommon', 'oddsRare', 'oddsEpic', 'oddsLegendary',
+          'active', 'createdAt', 'updatedAt'
+        ]) &&
+        data.id is string && isValidId(data.id) && data.id == packId &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 64 &&
+        data.description is string && data.description.size() >= 1 && data.description.size() <= 240 &&
+        data.tier in ['basic', 'rare', 'epic', 'legendary', 'custom'] &&
+        data.price is number && data.price >= 1 && data.price <= 100000 &&
+        data.cardCount is number && data.cardCount == 5 &&
+        data.accentColor is string && data.accentColor.size() >= 1 && data.accentColor.size() <= 24 &&
+        data.oddsCommon is number && data.oddsCommon >= 0 && data.oddsCommon <= 100 &&
+        data.oddsRare is number && data.oddsRare >= 0 && data.oddsRare <= 100 &&
+        data.oddsEpic is number && data.oddsEpic >= 0 && data.oddsEpic <= 100 &&
+        data.oddsLegendary is number && data.oddsLegendary >= 0 && data.oddsLegendary <= 100 &&
+        (data.oddsCommon + data.oddsRare + data.oddsEpic + data.oddsLegendary) == 100 &&
+        data.active is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidFriendship(data) {
+      return data.keys().hasAll([
+          'userIds', 'requesterUid', 'recipientUid', 'requesterUsername',
+          'recipientUsername', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'userIds', 'requesterUid', 'recipientUid', 'requesterUsername',
+          'recipientUsername', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.userIds is list && data.userIds.size() == 2 &&
+        data.userIds[0] is string && data.userIds[1] is string &&
+        data.userIds[0] != data.userIds[1] &&
+        isValidId(data.requesterUid) && isValidId(data.recipientUid) &&
+        data.requesterUid != data.recipientUid &&
+        data.requesterUid in data.userIds &&
+        data.recipientUid in data.userIds &&
+        data.requesterUsername is string && data.requesterUsername.size() >= 3 && data.requesterUsername.size() <= 24 &&
+        data.recipientUsername is string && data.recipientUsername.size() >= 3 && data.recipientUsername.size() <= 24 &&
+        data.status in ['pending', 'accepted', 'rejected'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidGift(data) {
+      return data.keys().hasAll([
+          'participantIds', 'senderUid', 'senderUsername', 'recipientUid',
+          'recipientUsername', 'cardId', 'cardName', 'rarity', 'status',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'participantIds', 'senderUid', 'senderUsername', 'recipientUid',
+          'recipientUsername', 'cardId', 'cardName', 'rarity', 'status',
+          'message', 'createdAt', 'updatedAt'
+        ]) &&
+        data.participantIds is list && data.participantIds.size() == 2 &&
+        data.participantIds[0] is string && data.participantIds[1] is string &&
+        data.participantIds[0] != data.participantIds[1] &&
+        isValidId(data.senderUid) && isValidId(data.recipientUid) &&
+        data.senderUid != data.recipientUid &&
+        data.senderUid in data.participantIds &&
+        data.recipientUid in data.participantIds &&
+        data.senderUsername is string && data.senderUsername.size() >= 3 && data.senderUsername.size() <= 24 &&
+        data.recipientUsername is string && data.recipientUsername.size() >= 3 && data.recipientUsername.size() <= 24 &&
+        isValidId(data.cardId) &&
+        data.cardName is string && data.cardName.size() >= 1 && data.cardName.size() <= 64 &&
+        isValidRarity(data.rarity) &&
+        data.status in ['pending', 'accepted', 'rejected', 'reclaimed'] &&
+        (!('message' in data) || (data.message is string && data.message.size() <= 180)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidTrade(data) {
+      return data.keys().hasAll([
+          'participantIds', 'senderUid', 'senderUsername', 'recipientUid',
+          'recipientUsername', 'offerCardId', 'offerCardName', 'offerRarity',
+          'requestCardId', 'requestCardName', 'requestRarity', 'status',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'participantIds', 'senderUid', 'senderUsername', 'recipientUid',
+          'recipientUsername', 'offerCardId', 'offerCardName', 'offerRarity',
+          'requestCardId', 'requestCardName', 'requestRarity', 'status',
+          'message', 'createdAt', 'updatedAt'
+        ]) &&
+        data.participantIds is list && data.participantIds.size() == 2 &&
+        data.participantIds[0] is string && data.participantIds[1] is string &&
+        data.participantIds[0] != data.participantIds[1] &&
+        isValidId(data.senderUid) && isValidId(data.recipientUid) &&
+        data.senderUid != data.recipientUid &&
+        data.senderUid in data.participantIds &&
+        data.recipientUid in data.participantIds &&
+        data.senderUsername is string && data.senderUsername.size() >= 3 && data.senderUsername.size() <= 24 &&
+        data.recipientUsername is string && data.recipientUsername.size() >= 3 && data.recipientUsername.size() <= 24 &&
+        isValidId(data.offerCardId) &&
+        data.offerCardName is string && data.offerCardName.size() >= 1 && data.offerCardName.size() <= 64 &&
+        isValidRarity(data.offerRarity) &&
+        isValidId(data.requestCardId) &&
+        data.requestCardName is string && data.requestCardName.size() >= 1 && data.requestCardName.size() <= 64 &&
+        isValidRarity(data.requestRarity) &&
+        data.status in ['pending', 'accepted', 'rejected', 'reclaimed', 'completed'] &&
+        (!('message' in data) || (data.message is string && data.message.size() <= 180)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidNotification(data) {
+      return data.keys().hasAll(['recipientUid', 'senderUid', 'type', 'title', 'body', 'read', 'createdAt']) &&
+        data.keys().hasOnly(['recipientUid', 'senderUid', 'type', 'title', 'body', 'read', 'refId', 'createdAt']) &&
+        isValidId(data.recipientUid) &&
+        isValidId(data.senderUid) &&
+        data.type in ['friend_request', 'friend_accepted', 'gift', 'trade', 'trade_accepted', 'system'] &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 80 &&
+        data.body is string && data.body.size() >= 1 && data.body.size() <= 200 &&
+        data.read is bool &&
+        (!('refId' in data) || (data.refId is string && data.refId.size() <= 128)) &&
+        data.createdAt is timestamp;
+    }
+
+    // ---------- Collections ----------
+    match /admins/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(userId) && isAdmin() && isValidAdminRecord(incoming(), userId) && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(userId) && isVerified() && isOwner(userId) &&
+        isValidUserPrivate(incoming(), userId) &&
+        incoming().role == 'user' &&
+        incoming().coins == 1000 &&
+        incoming().totalEarned == 1000 &&
+        incoming().totalSpent == 0 &&
+        incoming().packsOpened == 0 &&
+        incoming().winsCount == 0 &&
+        incoming().dailyStreak == 0 &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId) && isVerified() && isValidUserPrivate(incoming(), userId) && (
+        isAdmin() || (
+          isOwner(userId) &&
+          incoming().uid == existing().uid &&
+          incoming().email == existing().email &&
+          incoming().role == existing().role &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          (
+            // Action 1: Daily reward claim (20h cooldown, max 250 coins)
+            (
+              incoming().diff(existing()).affectedKeys().hasOnly(['coins', 'totalEarned', 'dailyStreak', 'lastDailyClaimAt', 'updatedAt']) &&
+              (!('lastDailyClaimAt' in existing()) || existing().lastDailyClaimAt == null || request.time >= existing().lastDailyClaimAt + duration.value(20, 'h')) &&
+              incoming().lastDailyClaimAt == request.time &&
+              incoming().coins > existing().coins &&
+              (incoming().coins - existing().coins) <= 250 &&
+              incoming().totalEarned == existing().totalEarned + (incoming().coins - existing().coins) &&
+              incoming().dailyStreak >= 1 &&
+              incoming().dailyStreak <= existing().dailyStreak + 1
+            ) ||
+            // Action 2: Mini-game victory reward (8s cooldown, max 60 coins)
+            (
+              incoming().diff(existing()).affectedKeys().hasOnly(['coins', 'totalEarned', 'winsCount', 'lastMiniGameRewardAt', 'updatedAt']) &&
+              (!('lastMiniGameRewardAt' in existing()) || existing().lastMiniGameRewardAt == null || request.time >= existing().lastMiniGameRewardAt + duration.value(8, 's')) &&
+              incoming().lastMiniGameRewardAt == request.time &&
+              incoming().coins > existing().coins &&
+              (incoming().coins - existing().coins) <= 60 &&
+              incoming().totalEarned == existing().totalEarned + (incoming().coins - existing().coins) &&
+              incoming().winsCount == existing().winsCount + 1
+            ) ||
+            // Action 3: Spend coins on card pack
+            (
+              incoming().diff(existing()).affectedKeys().hasOnly(['coins', 'totalSpent', 'packsOpened', 'updatedAt']) &&
+              incoming().coins >= 0 &&
+              incoming().coins < existing().coins &&
+              (existing().coins - incoming().coins) <= 5000 &&
+              incoming().totalSpent == existing().totalSpent + (existing().coins - incoming().coins) &&
+              incoming().packsOpened == existing().packsOpened + 1
+            ) ||
+            // Action 4: Spend coins on virtual product
+            (
+              incoming().diff(existing()).affectedKeys().hasOnly(['coins', 'totalSpent', 'updatedAt']) &&
+              incoming().coins >= 0 &&
+              incoming().coins < existing().coins &&
+              (existing().coins - incoming().coins) <= 25000 &&
+              incoming().totalSpent == existing().totalSpent + (existing().coins - incoming().coins)
+            )
+          )
+        )
+      );
+      allow delete: if false;
+
+      match /cards/{cardId} {
+        allow get: if isValidId(userId) && isValidId(cardId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && (isOwner(userId) || isAdmin());
+        allow create: if isValidId(userId) && isValidId(cardId) && isVerified() && isOwner(userId) &&
+          isValidUserCard(incoming(), userId, cardId) &&
+          incoming().count >= 1 && incoming().count <= 5 &&
+          incoming().firstAcquiredAt == request.time &&
+          incoming().updatedAt == request.time;
+        allow update: if isValidId(userId) && isValidId(cardId) && isVerified() && isOwner(userId) &&
+          isValidUserCard(incoming(), userId, cardId) &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().cardId == existing().cardId &&
+          incoming().firstAcquiredAt == existing().firstAcquiredAt &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['count', 'updatedAt']) &&
+          (incoming().count - existing().count) <= 5 &&
+          (existing().count - incoming().count) <= 20;
+        allow delete: if false;
+      }
+
+      match /inventory/{productId} {
+        allow get: if isValidId(userId) && isValidId(productId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && (isOwner(userId) || isAdmin());
+        allow create: if isValidId(userId) && isValidId(productId) && isVerified() && isOwner(userId) &&
+          isValidInventoryItem(incoming(), userId, productId) &&
+          incoming().acquiredAt == request.time;
+        allow update: if false;
+        allow delete: if false;
+      }
+
+      match /transactions/{txId} {
+        allow get: if isValidId(userId) && isValidId(txId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && (isOwner(userId) || isAdmin());
+        allow create: if isValidId(userId) && isValidId(txId) && isVerified() && isOwner(userId) &&
+          isValidTransaction(incoming(), userId, txId) &&
+          incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if false;
+      }
+    }
+
+    match /public_profiles/{userId} {
+      allow get: if isValidId(userId) && isSignedIn();
+      allow list: if isAdmin();
+      allow create: if isValidId(userId) && isVerified() && isOwner(userId) &&
+        isValidPublicProfile(incoming(), userId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(userId) && isVerified() && isValidPublicProfile(incoming(), userId) && (
+        isAdmin() || (
+          isOwner(userId) &&
+          incoming().uid == existing().uid &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'avatarKey', 'backgroundKey', 'skinKey', 'decorationKey', 'effectKey',
+            'totalCards', 'uniqueCards', 'packsOpened', 'winsCount', 'updatedAt'
+          ])
+        )
+      );
+      allow delete: if false;
+    }
+
+    match /usernames/{usernameLower} {
+      allow get: if isValidUsernameKey(usernameLower) && isSignedIn();
+      allow list: if false;
+      allow create: if isValidUsernameKey(usernameLower) && isVerified() &&
+        isValidUsernameReservation(incoming(), usernameLower) &&
+        incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidUsernameKey(usernameLower) && isAdmin();
+    }
+
+    match /catalog_cards/{cardId} {
+      allow get: if isValidId(cardId);
+      allow list: if true;
+      allow create: if isValidId(cardId) && isAdmin() && isValidCatalogCard(incoming(), cardId) &&
+        incoming().createdAt == request.time && incoming().updatedAt == request.time;
+      allow update: if isValidId(cardId) && isAdmin() && isValidCatalogCard(incoming(), cardId) &&
+        incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'rarity', 'coinValue', 'description', 'imageUrl',
+          'element', 'power', 'active', 'updatedAt'
+        ]);
+      allow delete: if isValidId(cardId) && isAdmin();
+    }
+
+    match /catalog_packs/{packId} {
+      allow get: if isValidId(packId);
+      allow list: if true;
+      allow create: if isValidId(packId) && isAdmin() && isValidCatalogPack(incoming(), packId) &&
+        incoming().createdAt == request.time && incoming().updatedAt == request.time;
+      allow update: if isValidId(packId) && isAdmin() && isValidCatalogPack(incoming(), packId) &&
+        incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'description', 'tier', 'price', 'cardCount',
+          'accentColor', 'oddsCommon', 'oddsRare', 'oddsEpic', 'oddsLegendary',
+          'active', 'updatedAt'
+        ]);
+      allow delete: if isValidId(packId) && isAdmin();
+    }
+
+    match /friendships/{friendshipId} {
+      allow get: if isValidId(friendshipId) && isSignedIn() && (request.auth.uid in existing().userIds || isAdmin());
+      allow list: if isSignedIn() && (request.auth.uid in resource.data.userIds || isAdmin());
+      allow create: if isValidId(friendshipId) && isVerified() && isValidFriendship(incoming()) &&
+        incoming().requesterUid == request.auth.uid &&
+        incoming().status == 'pending' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(friendshipId) && isVerified() && isValidFriendship(incoming()) && (
+        isAdmin() || (
+          existing().status == 'pending' &&
+          incoming().recipientUid == request.auth.uid &&
+          incoming().requesterUid == existing().requesterUid &&
+          incoming().recipientUid == existing().recipientUid &&
+          incoming().userIds == existing().userIds &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          incoming().status in ['accepted', 'rejected'] &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+        )
+      );
+      allow delete: if isValidId(friendshipId) && isVerified() && (request.auth.uid in existing().userIds || isAdmin());
+    }
+
+    match /gifts/{giftId} {
+      allow get: if isValidId(giftId) && isSignedIn() && (request.auth.uid in existing().participantIds || isAdmin());
+      allow list: if isSignedIn() && (request.auth.uid in resource.data.participantIds || isAdmin());
+      allow create: if isValidId(giftId) && isVerified() && isValidGift(incoming()) &&
+        incoming().senderUid == request.auth.uid &&
+        incoming().status == 'pending' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(giftId) && isVerified() && isValidGift(incoming()) && (
+        isAdmin() || (
+          incoming().participantIds == existing().participantIds &&
+          incoming().senderUid == existing().senderUid &&
+          incoming().recipientUid == existing().recipientUid &&
+          incoming().cardId == existing().cardId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']) &&
+          (
+            (existing().status == 'pending' && incoming().recipientUid == request.auth.uid && incoming().status in ['accepted', 'rejected']) ||
+            (existing().status in ['pending', 'rejected'] && incoming().senderUid == request.auth.uid && incoming().status == 'reclaimed')
+          )
+        )
+      );
+      allow delete: if false;
+    }
+
+    match /trades/{tradeId} {
+      allow get: if isValidId(tradeId) && isSignedIn() && (request.auth.uid in existing().participantIds || isAdmin());
+      allow list: if isSignedIn() && (request.auth.uid in resource.data.participantIds || isAdmin());
+      allow create: if isValidId(tradeId) && isVerified() && isValidTrade(incoming()) &&
+        incoming().senderUid == request.auth.uid &&
+        incoming().status == 'pending' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(tradeId) && isVerified() && isValidTrade(incoming()) && (
+        isAdmin() || (
+          incoming().participantIds == existing().participantIds &&
+          incoming().senderUid == existing().senderUid &&
+          incoming().recipientUid == existing().recipientUid &&
+          incoming().offerCardId == existing().offerCardId &&
+          incoming().requestCardId == existing().requestCardId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']) &&
+          (
+            (existing().status == 'pending' && incoming().recipientUid == request.auth.uid && incoming().status in ['accepted', 'rejected']) ||
+            (existing().status == 'accepted' && incoming().senderUid == request.auth.uid && incoming().status == 'completed') ||
+            (existing().status in ['pending', 'rejected'] && incoming().senderUid == request.auth.uid && incoming().status == 'reclaimed')
+          )
+        )
+      );
+      allow delete: if false;
+    }
+
+    match /notifications/{notifId} {
+      allow get: if isValidId(notifId) && isSignedIn() && (existing().recipientUid == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.recipientUid == request.auth.uid || isAdmin());
+      allow create: if isValidId(notifId) && isVerified() && isValidNotification(incoming()) &&
+        incoming().senderUid == request.auth.uid &&
+        incoming().read == false &&
+        incoming().createdAt == request.time;
+      allow update: if isValidId(notifId) && isVerified() && isValidNotification(incoming()) && (
+        isAdmin() || (
+          existing().recipientUid == request.auth.uid &&
+          incoming().recipientUid == existing().recipientUid &&
+          incoming().senderUid == existing().senderUid &&
+          incoming().type == existing().type &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['read'])
+        )
+      );
+      allow delete: if isValidId(notifId) && isVerified() && (existing().recipientUid == request.auth.uid || isAdmin());
+    }
+  }
+}

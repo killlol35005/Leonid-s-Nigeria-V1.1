@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "lastSyncedAt": "2026-12-31T15:58:28.907Z",
+  "syncBatchId": "sync_mybr0gqx_fdc03e",
+  "syncedSnapshotHash": "0e9d54f251fe8ae0572847e5b853f1f033dd4cab5c8ad4ba211054641a3ade47",
+  "previousSnapshotHash": "004658827b4862a195938f9a167d336cddf7dc7afc4d1e54a38bef84f4dbd9d4",
+  "syncedChangeCount": 57,
+  "verifiedCleanBoot": true,
+  "lastSummary": {
+    "added": 0,
+    "modified": 0,
+    "archived": 0,
+    "restored": 0,
+    "deleted": 11,
+    "imagesCopied": 3,
+    "imagesRemoved": 0,
+    "changedLayouts": 0,
+    "changedItemCategories": 0
+  }
+}
